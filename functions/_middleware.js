@@ -21,8 +21,12 @@ const SHORT_TTL = [[/^\/$/, 900], [/^\/(reddit-stocks|meme-stocks)\//, 900], [/^
 const ttlFor = (path) => (SHORT_TTL.find(([r]) => r.test(path)) || [null, EDGE_TTL])[1];
 const KEY_PARAMS = ['sector', 't']; // the only query params that change a cached page
 
-function cacheKey(url) {
+// Every deploy gets a fresh edge cache. Pages sets CF_PAGES_COMMIT_SHA at runtime; BUILD is the fallback,
+// bump it if a deploy ever looks stale.
+const BUILD = '2026-12-10c';
+function cacheKey(url, env = {}) {
   const k = new URL(url.origin + url.pathname);
+  k.searchParams.set('__v', String(env.CF_PAGES_COMMIT_SHA || BUILD).slice(0, 12));
   for (const p of KEY_PARAMS) {
     const v = url.searchParams.get(p);
     if (v) k.searchParams.set(p, v);
@@ -30,9 +34,9 @@ function cacheKey(url) {
   return new Request(k.toString(), { method: 'GET' });
 }
 
-async function edgeCached({ request, waitUntil }, produce) {
+async function edgeCached({ request, waitUntil, env }, produce) {
   const url = new URL(request.url);
-  const key = cacheKey(url);
+  const key = cacheKey(url, env);
   const cache = caches.default;
 
   const hit = await cache.match(key);
