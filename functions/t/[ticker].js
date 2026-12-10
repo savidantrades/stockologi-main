@@ -35,15 +35,17 @@ export async function onRequestGet({ params, env }) {
     }), { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 
-  const [rel, fil, tape, sl] = await Promise.all([
+  const [rel, fil, tape, sl, street] = await Promise.all([
     env.DB.prepare('SELECT date, form, items, title, url FROM releases WHERE ticker = ? ORDER BY date DESC LIMIT 10').bind(t).all(),
     env.DB.prepare('SELECT date, form, items, acc FROM filings WHERE ticker = ? ORDER BY date DESC LIMIT 10').bind(t).all(),
     env.DB.prepare('SELECT * FROM pr_tape WHERE ticker = ?').bind(t).first(),
     sleeperFor(env, t, c.sector),
+    env.DB.prepare('SELECT * FROM targets WHERE ticker = ?').bind(t).first().catch(() => null),
   ]);
+  if (street) sl.street = street;
 
   if (wantMd) {
     return new Response(tickerMd(c, rel.results, fil.results, tape, sl.s, sl.place), { headers: { ...HDR, 'Content-Type': 'text/markdown; charset=utf-8' } });
   }
-  return new Response(tickerPage(c, rel.results, fil.results, tape, sl.s, sl.place), { headers: { ...HDR, 'Content-Type': 'text/html; charset=utf-8' } });
+  return new Response(tickerPage(c, rel.results, fil.results, tape, sl.s, sl.place, sl.street), { headers: { ...HDR, 'Content-Type': 'text/html; charset=utf-8' } });
 }

@@ -196,3 +196,9 @@ table.dir .sym-link { white-space: nowrap; }
 .warn ul { list-style: none; }
 .warn li { font-size: 0.9rem; color: var(--text-mid); padding: 0.35rem 0 0.35rem 1.2rem; position: relative; }
 .warn li::before { content: ''; position: absolute; left: 0; top: 0.85rem; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+/* Street target line under the score hero */
+.street { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; max-width: 640px; margin: -0.4rem 0 1.2rem; padding: 0.75rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.street .k { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.street > b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+.street .d { flex-basis: 100%; font-size: 0.74rem; color: var(--text-muted); }

@@ -14,10 +14,10 @@ const PASS = [/^\/coverage-request$/, /^\/assets\//, /^\/favicon/, /^\/robots\.t
 
 const EDGE_TTL = 6 * 3600;
 const BROWSER_CC = 'public, max-age=900';
-const CACHE_PATHS = [/^\/t\//, /^\/sleepers\//, /^\/tools\//, /^\/sitemap\.xml$/, /^\/llms\.txt$/,
+const CACHE_PATHS = [/^\/$/, /^\/t\//, /^\/sleepers\//, /^\/tools\//, /^\/sitemap\.xml$/, /^\/llms\.txt$/,
   /^\/reddit-stocks\//, /^\/meme-stocks\//, /^\/api\/(feed|tickers)\.json$/];
 // Pages built on live Reddit data go stale fast, so they get a short edge life.
-const SHORT_TTL = [[/^\/(reddit-stocks|meme-stocks)\//, 900], [/^\/api\/feed\.json$/, 900]];
+const SHORT_TTL = [[/^\/$/, 900], [/^\/(reddit-stocks|meme-stocks)\//, 900], [/^\/api\/feed\.json$/, 900]];
 const ttlFor = (path) => (SHORT_TTL.find(([r]) => r.test(path)) || [null, EDGE_TTL])[1];
 const KEY_PARAMS = ['sector', 't']; // the only query params that change a cached page
 
