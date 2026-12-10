@@ -145,3 +145,54 @@ table.dir .sym-link { font-family: var(--mono); font-weight: 500; color: var(--g
 /* Questions people ask */
 .faq h3 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
 .faq p { font-size: 0.92rem; line-height: 1.7; color: var(--text-mid); max-width: 720px; }
+
+/* Logos: monogram underneath, real logo on top when it loads */
+.logo { --h: 40; position: relative; display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px;
+  background: hsl(var(--h) 45% 92%); color: hsl(var(--h) 45% 32%); font-family: var(--mono); font-size: 0.9rem; font-weight: 500;
+  overflow: hidden; vertical-align: middle; align-self: center; }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
+.logo.sm { width: 22px; height: 22px; border-radius: 6px; font-size: 0.55rem; margin-right: 0.5rem; }
+.logo.sm img { padding: 2px; }
+
+/* Score hero: one number, one color, one line */
+.shero { --c: var(--gold); display: flex; align-items: center; gap: 1.2rem; max-width: 640px; margin: 0.4rem 0 1.2rem; padding: 1rem 1.2rem;
+  border: 1px solid var(--border-bright); border-left: 4px solid var(--c); border-radius: 6px; background: var(--surface);
+  text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(30,28,20,0.04), 0 10px 28px rgba(30,28,20,0.06); }
+.shero:hover { border-color: var(--c); }
+.ring { --p: 0; width: 92px; height: 92px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(30,28,20,0.08) 0); }
+.ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--surface); }
+.ring b { position: relative; font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--c); margin-top: -0.4rem; }
+.ring i { position: absolute; bottom: 20px; font-style: normal; font-family: var(--mono); font-size: 0.55rem; color: var(--text-muted); }
+.shero-k { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+.shero-v { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; color: var(--c); }
+.shero-why { font-size: 0.9rem; color: var(--text-mid); margin-top: 0.2rem; }
+.shero.off .shero-v { color: var(--text-muted); font-size: 1.3rem; }
+
+/* Score pill for tables and cards */
+.spill { --c: var(--gold); display: inline-block; min-width: 2.4em; text-align: center; padding: 0.15em 0.5em; border-radius: 999px;
+  font-family: var(--mono); font-weight: 500; font-size: 0.8rem; color: #fff; background: var(--c); }
+.spill.none { background: rgba(30,28,20,0.10); color: var(--text-muted); }
+.up { color: var(--green); } .down { color: var(--red); }
+
+@media (max-width: 720px) {
+  .shero { gap: 0.9rem; padding: 0.8rem 0.9rem; }
+  .ring { width: 74px; height: 74px; } .ring::before { inset: 7px; }
+  .ring b { font-size: 1.9rem; } .ring i { bottom: 14px; }
+  .shero-v { font-size: 1.35rem; }
+  .logo { width: 36px; height: 36px; }
+}
+
+/* Reddit and meme pages */
+.tk-head h1.big { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; margin-bottom: 1rem; }
+.tk-head h1.big em { color: var(--gold-light); }
+.tk-head .chips { margin-top: 1.2rem; }
+.intag { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-dim); background: var(--gold-dim); border-radius: 20px; padding: 0.1rem 0.45rem; margin-left: 0.3rem; white-space: nowrap; }
+.sym-plain { font-family: var(--mono); font-weight: 500; color: var(--text); white-space: nowrap; }
+table.dir .sym-link { white-space: nowrap; }
+.warn { margin: 2.25rem 0 0.5rem; border: 1px solid rgba(176,68,58,0.35); border-left: 4px solid var(--red); background: rgba(176,68,58,0.05); border-radius: 6px; padding: 1.2rem 1.4rem; max-width: 720px; }
+.warn .kicker::before { background: var(--red); }
+.warn .kicker { margin-bottom: 0.8rem; }
+.warn ul { list-style: none; }
+.warn li { font-size: 0.9rem; color: var(--text-mid); padding: 0.35rem 0 0.35rem 1.2rem; position: relative; }
+.warn li::before { content: ''; position: absolute; left: 0; top: 0.85rem; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }

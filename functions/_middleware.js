@@ -14,7 +14,11 @@ const PASS = [/^\/coverage-request$/, /^\/assets\//, /^\/favicon/, /^\/robots\.t
 
 const EDGE_TTL = 6 * 3600;
 const BROWSER_CC = 'public, max-age=900';
-const CACHE_PATHS = [/^\/t\//, /^\/sleepers\//, /^\/tools\//, /^\/sitemap\.xml$/, /^\/llms\.txt$/];
+const CACHE_PATHS = [/^\/t\//, /^\/sleepers\//, /^\/tools\//, /^\/sitemap\.xml$/, /^\/llms\.txt$/,
+  /^\/reddit-stocks\//, /^\/meme-stocks\//, /^\/api\/(feed|tickers)\.json$/];
+// Pages built on live Reddit data go stale fast, so they get a short edge life.
+const SHORT_TTL = [[/^\/(reddit-stocks|meme-stocks)\//, 900], [/^\/api\/feed\.json$/, 900]];
+const ttlFor = (path) => (SHORT_TTL.find(([r]) => r.test(path)) || [null, EDGE_TTL])[1];
 const KEY_PARAMS = ['sector', 't']; // the only query params that change a cached page
 
 function cacheKey(url) {
@@ -34,7 +38,7 @@ async function edgeCached({ request, waitUntil }, produce) {
   const hit = await cache.match(key);
   if (hit) {
     const r = new Response(hit.body, hit);
-    r.headers.set('Cache-Control', BROWSER_CC);
+    r.headers.set('Cache-Control', ttlFor(url.pathname) < EDGE_TTL ? 'public, max-age=300' : BROWSER_CC);
     r.headers.set('X-Edge-Cache', 'HIT');
     return r;
   }
@@ -45,7 +49,7 @@ async function edgeCached({ request, waitUntil }, produce) {
   if (!ok) return res;
 
   const stored = new Response(res.clone().body, res);
-  stored.headers.set('Cache-Control', `public, max-age=${EDGE_TTL}`);
+  stored.headers.set('Cache-Control', `public, max-age=${ttlFor(url.pathname)}`);
   waitUntil(cache.put(key, stored));
 
   const out = new Response(res.body, res);

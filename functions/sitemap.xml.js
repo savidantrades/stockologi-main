@@ -8,6 +8,8 @@ export async function onRequestGet({ env }) {
 ${u('/')}
 ${u('/t/')}
 ${u('/sleepers/')}
+${u('/reddit-stocks/')}
+${u('/meme-stocks/')}
 ${u('/orphan-sheet/')}
 ${u('/tools/', CHECKED)}
 ${GUIDES.map((g) => u(`/tools/${g.slug}`, CHECKED)).join('\n')}
