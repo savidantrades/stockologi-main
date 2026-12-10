@@ -197,6 +197,40 @@
   .issuer li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
 
+
+  /* THIS WEEK'S PICK */
+  #pick h1 .h1b { display: block; font-size: 0.62em; line-height: 1.2; margin-top: 0.6rem; color: var(--text-mid); }
+  #pick h1 em.pos, .pos { color: var(--green); }
+  #pick h1 .h1b em { color: var(--gold-light); }
+  .pick { --c: var(--green); display: block; max-width: 720px; margin: 0.4rem 0 1.4rem; background: var(--surface); border: 1px solid var(--border-bright); border-top: 4px solid var(--c); border-radius: 10px; padding: 1.3rem 1.4rem; text-decoration: none; color: inherit; box-shadow: 0 2px 4px rgba(30,28,20,0.04), 0 18px 44px rgba(30,28,20,0.10); transition: transform 0.15s, box-shadow 0.15s; }
+  .pick:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(30,28,20,0.04), 0 24px 54px rgba(30,28,20,0.14); }
+  .pick-id { display: flex; align-items: center; gap: 0.9rem; }
+  .pick-id > div:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .pick-id b { font-family: var(--mono); font-weight: 500; font-size: 1.3rem; line-height: 1.1; }
+  .pick-id span { font-size: 0.95rem; color: var(--text); }
+  .pick-id i { font-style: normal; font-family: var(--mono); font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.06em; }
+  .pick .logo { width: 52px; height: 52px; }
+  .ring { --p: 0; width: 78px; height: 78px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative; background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(30,28,20,0.08) 0); }
+  .ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface); }
+  .ring b { position: relative; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--c); margin-top: -0.35rem; }
+  .ring i { position: absolute; bottom: 15px; font-style: normal; font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted); }
+  .pick-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 1.1rem 0 0.9rem; }
+  .pick-stats > div { background: var(--off-black); padding: 0.8rem 0.9rem; display: flex; flex-direction: column; }
+  .pick-stats .k, .pick-news .k { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; display: block; }
+  .pick-stats .v { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+  .pick-stats .s { font-size: 0.76rem; color: var(--text-muted); }
+  .pick-news { font-size: 0.92rem; font-weight: 600; color: var(--text); line-height: 1.45; padding: 0.2rem 0 0.8rem; }
+  .pick-cta { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .runners { max-width: 720px; margin-bottom: 0.8rem; }
+  .runners-k { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .runners-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .runner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.15rem 0.45rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.75rem; text-decoration: none; color: var(--text); font-size: 0.8rem; }
+  .runner:hover { border-color: var(--border-bright); box-shadow: 0 8px 20px rgba(30,28,20,0.08); }
+  .runner b { font-family: var(--mono); font-weight: 500; }
+  .runner .pos, .runner .d { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.68rem; }
+  .runner .d { color: var(--text-muted); }
+  .pick-fine { font-size: 0.72rem !important; color: var(--text-muted) !important; max-width: 720px !important; margin-bottom: 2rem !important; line-height: 1.6 !important; }
+
   /* TICKER SEARCH */
   .tsearch { position: relative; z-index: 20; max-width: 560px; margin-bottom: 2.2rem; }
   .tsearch-box { display: flex; align-items: center; border: 2px solid var(--text); border-radius: 8px; background: var(--surface); box-shadow: 0 10px 30px rgba(30,28,20,0.08); }
@@ -271,7 +305,10 @@
     .stat-strip { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(2) { border-right: none; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-    .steps, .creed, .feed { grid-template-columns: 1fr; }
+    .steps, .creed, .feed, .runners-row { grid-template-columns: 1fr; }
+    .pick-stats { grid-template-columns: 1fr; }
+    .pick { padding: 1rem; }
+    .ring { width: 64px; height: 64px; } .ring b { font-size: 1.6rem; } .ring i { bottom: 11px; }
     .tsearch-box input { font-size: 0.95rem; padding: 0.85rem; }
     .issuer { padding: 1.5rem; }
     .capture-form { flex-wrap: wrap; }
@@ -301,17 +338,18 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="kicker">The Orphan Sheet &middot; Every Monday</div>
-  <h1>Real news. Flat attention. <em>The stocks Reddit forgot.</em></h1>
-  <p class="hero-sub">Every week we dig up US and Canadian small and mid caps that are putting out real news while nobody is looking. We ask retail what they would hold. Then we keep score on what happens next.</p>
-
+  <div id="pick">
+    <div class="kicker">The Sleepers board &middot; Every Monday</div>
+    <h1>Real news. Nobody watching. <em>We find them before Reddit does.</em></h1>
+    <p class="hero-sub">Every week we rank 1,200+ US and Canadian small and mid caps by one thing: how much real news they filed against how little the market cares. Then we show you what Wall Street thinks they are worth.</p>
+  </div>
   <div class="tsearch">
     <form class="tsearch-box" id="tsForm" action="/t/" method="get" autocomplete="off">
-      <input type="text" name="q" id="tsInput" placeholder="Search any ticker or company" aria-label="Search any ticker" maxlength="40">
+      <input type="text" name="q" id="tsInput" placeholder="Check your stock: ticker or company" aria-label="Search any ticker" maxlength="40">
       <button type="submit">Score it</button>
     </form>
     <div class="tsearch-list" id="tsList"></div>
-    <p class="tsearch-note">Free Sleeper Score for every company in the directory. No signup.</p>
+    <p class="tsearch-note">Got a ticker? Get its Sleeper Score, Street target and Reddit chatter. Free, no signup.</p>
   </div>
   <div class="stat-strip">
     <div class="stat"><span class="stat-val">2,600+</span><span class="stat-label">Community members</span></div>
@@ -321,14 +359,14 @@
   </div>
 
   <div class="capture">
-    <div class="capture-label">Get the Orphan Sheet every Monday</div>
+    <div class="capture-label">Get the top 10 Sleepers in your inbox every Monday</div>
     <div class="capture-form" id="retailForm">
       <input type="email" id="retailEmail" placeholder="you@email.com" autocomplete="email">
-      <button type="button" onclick="submitForm('retail')">Send it</button>
+      <button type="button" onclick="submitForm('retail')">Send me the list</button>
     </div>
     <div class="capture-success" id="retailSuccess">&#10003; You're on the list. First sheet lands Monday.</div>
     <div class="capture-error" id="retailError">Something broke. Try again or email hello@stockologi.com.</div>
-    <p class="capture-note">Free. One email a week. Not financial advice.</p>
+    <p class="capture-note">Free. One email a week. Unsubscribe anytime. Not financial advice.</p>
   </div>
 </div>
 

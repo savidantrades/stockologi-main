@@ -8,6 +8,11 @@ on:
     - cron: "0 3 * * 1"
   workflow_dispatch:
     inputs:
+      targets_only:
+        description: "Only refresh Wall Street price targets (skip filings, releases and scores)"
+        type: boolean
+        required: false
+        default: false
       retitle_since:
         description: "Only re-read press release headlines dated on or after this date (YYYY-MM-DD). Leave empty for a normal refresh."
         required: false
@@ -50,6 +55,9 @@ jobs:
         run: |
           last=$(wrangler d1 execute "$DB" --remote --json --command "SELECT MAX(asof) AS a FROM sleeper_scores" | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['results'][0]['a'] or '')")
           echo "Last scores: $last"
+          if [ "${{ inputs.targets_only }}" = "true" ]; then
+            echo "Targets only run."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 3 * * 1" ] && [ -n "$last" ] \
              && [ "$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))" -le 1 ]; then
             echo "Sunday run already landed. Nothing to do."; echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -84,6 +92,15 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: |
           for i in 1 2 3; do wrangler d1 execute "$DB" --remote --yes --file scripts/out/sleeper_scores.sql && break; echo "retry $i"; sleep 30; done
+
+      # Wall Street consensus targets for every scored company. Never blocks the refresh.
+      - name: Street targets
+        if: steps.gate.outputs.skip != 'true' || inputs.targets_only
+        continue-on-error: true
+        run: |
+          wrangler d1 execute "$DB" --remote --json --command "SELECT ticker FROM sleeper_scores WHERE status = 'scored'" > scored.json
+          python3 scripts/street_targets.py --tickers scored.json
+          for i in 1 2 3; do wrangler d1 execute "$DB" --remote --yes --file scripts/out/targets.sql && break; echo "retry $i"; sleep 30; done
 
       - name: Freshness check
         run: |
