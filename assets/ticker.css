@@ -3,10 +3,10 @@
 .tk-head { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 7.5rem 2rem 2rem; }
 .tk-crumb { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
 .tk-crumb a { color: var(--text-muted); text-decoration: none; }
-.tk-title { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.tk-title { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
 .tk-title .sym { font-family: var(--mono); font-size: 2.2rem; font-weight: 500; color: var(--gold); line-height: 1; }
 .tk-title h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
-.tk-facts { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-bottom: 1.5rem; }
+.tk-facts { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-bottom: 1.8rem; }
 .tk-facts b { color: var(--text-mid); font-weight: 500; }
 
 .watch { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border: 1px solid var(--border-bright); background: var(--surface); border-radius: 4px; padding: 1rem 1.2rem; max-width: 640px; }
@@ -155,18 +155,18 @@ table.dir .sym-link { font-family: var(--mono); font-weight: 500; color: var(--g
 .logo.sm img { padding: 2px; }
 
 /* Score hero: one number, one color, one line */
-.scard { --c: var(--gold); max-width: 640px; margin: 0.4rem 0 1.4rem; border: 1px solid var(--border-bright); border-left: 4px solid var(--c);
+.scard { --c: var(--gold); max-width: 640px; margin: 0 0 1.8rem; border: 1px solid var(--border-bright); border-left: 4px solid var(--c);
   border-radius: 6px; background: var(--surface); box-shadow: 0 1px 2px rgba(30,28,20,0.04), 0 10px 28px rgba(30,28,20,0.06); overflow: hidden; }
-.shero { display: flex; align-items: center; gap: 1.2rem; padding: 1rem 1.2rem; text-decoration: none; color: inherit; }
+.shero { display: flex; align-items: center; gap: 1.5rem; padding: 1.4rem 1.5rem; text-decoration: none; color: inherit; }
 .shero:hover .shero-v { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .sstats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: var(--off-black); }
-.sstats > div { display: flex; flex-direction: column; padding: 0.85rem 1.2rem; border-right: 1px solid var(--border); }
+.sstats > div { display: flex; flex-direction: column; padding: 1.1rem 1.5rem; border-right: 1px solid var(--border); }
 .sstats > div:last-child { border-right: none; }
 .sstats .k { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
 .sstats .v { font-family: var(--serif); font-size: 1.55rem; line-height: 1.1; color: var(--text); }
 .sstats .v.up { color: var(--green); } .sstats .v.down { color: var(--red); }
 .sstats .s { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem; }
-.sfine { margin: 0; padding: 0.55rem 1.2rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-muted); background: var(--surface); }
+.sfine { margin: 0; padding: 0.7rem 1.5rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-muted); background: var(--surface); }
 .ring { --p: 0; width: 92px; height: 92px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative;
   background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(30,28,20,0.08) 0); }
 .ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--surface); }
