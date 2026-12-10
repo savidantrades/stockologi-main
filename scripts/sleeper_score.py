@@ -289,7 +289,11 @@ def main():
         return "NULL" if v is None else (str(v) if isinstance(v, (int, float)) else "'" + str(v).replace("'", "''") + "'")
     sql = ["CREATE TABLE IF NOT EXISTS sleeper_scores (ticker TEXT PRIMARY KEY, asof TEXT, score INTEGER, rank INTEGER, "
            "news REAL, news_pct INTEGER, reaction_x REAL, reaction_pct INTEGER, turnover_days INTEGER, turnover_pct INTEGER, "
-           "move_pct REAL, flags TEXT, status TEXT, reason TEXT);"]
+           "move_pct REAL, flags TEXT, status TEXT, reason TEXT);",
+           # Before last week's scores are overwritten, keep them as history (seeds the table on first run).
+           "CREATE TABLE IF NOT EXISTS sleeper_history (ticker TEXT, asof TEXT, score INTEGER, rank INTEGER, "
+           "PRIMARY KEY (ticker, asof));",
+           "INSERT OR IGNORE INTO sleeper_history SELECT ticker, asof, score, rank FROM sleeper_scores WHERE status = 'scored';"]
     for r in scored + [r for r in recs if r["status"] != "scored"]:
         sql.append("INSERT OR REPLACE INTO sleeper_scores VALUES (" + ", ".join(q(x) for x in [
             r["ticker"], meta["asof"], r.get("score"), r.get("rank"), r.get("news"), r.get("news_pct"), r.get("reaction_x"),
@@ -297,6 +301,10 @@ def main():
             "; ".join(r.get("flags", [])), r["status"], r.get("reason", "")]) + ");")
     # Replace rows in place, then drop tickers that left the directory. Never an empty table mid-write.
     sql.append(f"DELETE FROM sleeper_scores WHERE asof <> {q(meta['asof'])};")
+    # Weekly history, so the site can show week over week moves ("woke up", "fell asleep"). One year kept.
+    for r in scored:
+        sql.append(f"INSERT OR REPLACE INTO sleeper_history VALUES ({q(r['ticker'])}, {q(meta['asof'])}, {q(r['score'])}, {q(r.get('rank'))});")
+    sql.append(f"DELETE FROM sleeper_history WHERE asof < {q((asof - timedelta(days=371)).isoformat())};")
     (OUT / "sleeper_scores.sql").write_text("\n".join(sql) + "\n")
     print(json.dumps(meta), file=sys.stderr)
 
