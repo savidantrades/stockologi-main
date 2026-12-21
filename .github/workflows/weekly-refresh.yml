@@ -102,9 +102,12 @@ jobs:
       - name: Street targets
         if: steps.gate.outputs.skip != 'true' || inputs.targets_only
         continue-on-error: true
+        timeout-minutes: 45
         run: |
           wrangler d1 execute "$DB" --remote --json --command "SELECT ticker FROM sleeper_scores WHERE status = 'scored'" > scored.json
-          python3 scripts/street_targets.py --tickers scored.json
+          rm -f scripts/out/targets.sql
+          wrangler d1 execute "$DB" --remote --json --command "SELECT * FROM targets" > targets_prev.json || echo "[]" > targets_prev.json
+          python3 scripts/street_targets.py --tickers scored.json --previous targets_prev.json
           for i in 1 2 3; do wrangler d1 execute "$DB" --remote --yes --file scripts/out/targets.sql && break; echo "retry $i"; sleep 30; done
 
       - name: Freshness check

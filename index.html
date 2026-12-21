@@ -362,9 +362,10 @@
     <div class="capture-label">Get the top 10 Sleepers in your inbox every Monday</div>
     <div class="capture-form" id="retailForm">
       <input type="email" id="retailEmail" placeholder="you@email.com" autocomplete="email">
-      <button type="button" onclick="submitForm('retail')">Send me the list</button>
+      <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button type="button" onclick="submitForm('retail','retail')">Send me the list</button>
     </div>
-    <div class="capture-success" id="retailSuccess">&#10003; You're on the list. First sheet lands Monday.</div>
+    <div class="capture-success" id="retailSuccess">&#10003; Check your inbox and tap confirm. Then you're on the list.</div>
     <div class="capture-error" id="retailError">Something broke. Try again or email hello@stockologi.com.</div>
     <p class="capture-note">Free. One email a week. Unsubscribe anytime. Not financial advice.</p>
   </div>
@@ -439,9 +440,10 @@
       <div class="capture" style="margin:0 auto">
         <div class="capture-form" id="indexForm">
           <input type="email" id="indexEmail" placeholder="you@email.com" autocomplete="email">
-          <button type="button" onclick="submitForm('retail','index')">Unlock it</button>
+          <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button type="button" onclick="submitForm('index','retail')">Unlock it</button>
         </div>
-        <div class="capture-success" id="indexSuccess">&#10003; You're in. The scoreboard comes with Monday's sheet.</div>
+        <div class="capture-success" id="indexSuccess">&#10003; Check your inbox and tap confirm. The scoreboard comes with Monday's sheet.</div>
         <div class="capture-error" id="indexError">Something broke. Try again or email hello@stockologi.com.</div>
         <p class="capture-note">Free. One email a week. Not financial advice.</p>
       </div>
@@ -492,9 +494,10 @@
       <div class="capture-form ghost" id="issuerForm">
         <input type="email" id="issuerEmail" placeholder="you@company.com" autocomplete="email">
         <input type="text" id="issuerTicker" placeholder="Ticker" maxlength="12">
-        <button type="button" onclick="submitForm('issuer')">Submit</button>
+        <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button type="button" onclick="submitForm('issuer','issuer')">Submit</button>
       </div>
-      <div class="capture-success" id="issuerSuccess">&#10003; Got it. We'll reply from hello@stockologi.com.</div>
+      <div class="capture-success" id="issuerSuccess">&#10003; Check your inbox and tap confirm. Then we'll reply from hello@stockologi.com.</div>
       <div class="capture-error" id="issuerError">Something broke. Email hello@stockologi.com with your ticker.</div>
       <p class="capture-note">Submission does not guarantee coverage. Editorial picks are not for sale.</p>
     </div>
@@ -509,45 +512,7 @@
   <p class="disclosure">Stockologi is independent retail media and entertainment. Nothing here is financial, investment, tax or legal advice, or a recommendation to buy or sell any security. Small and mid cap stocks are volatile and can lose most or all of their value. Do your own research. Any content for which Stockologi receives compensation from an issuer or its agents is clearly labelled as sponsored, with the nature and amount of compensation disclosed, in line with Section 17(b) of the Securities Act of 1933. Stockologi and its contributors may hold positions in securities discussed; positions are disclosed in the relevant post.</p>
 </footer>
 
-<script>
-  async function submitForm(type, prefix) {
-    prefix = prefix || type;
-    const email = document.getElementById(prefix + 'Email');
-    const tickerEl = document.getElementById('issuerTicker');
-    const form = document.getElementById(prefix + 'Form');
-    const ok = document.getElementById(prefix + 'Success');
-    const err = document.getElementById(prefix + 'Error');
-    const btn = form.querySelector('button');
-    const val = email.value.trim();
-
-    err.style.display = 'none';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { email.focus(); form.style.borderColor = 'var(--red)'; return; }
-    form.style.borderColor = '';
-
-    const payload = { email: val, type };
-    if (type === 'issuer') payload.ticker = tickerEl.value.trim().toUpperCase();
-
-    btn.disabled = true;
-    const label = btn.textContent;
-    btn.textContent = 'Sending...';
-
-    try {
-      const res = await fetch('/coverage-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      form.style.display = 'none';
-      ok.style.display = 'block';
-    } catch (e) {
-      console.error(e);
-      btn.disabled = false;
-      btn.textContent = label;
-      err.style.display = 'block';
-    }
-  }
-</script>
+<script src="/assets/sheet.js?v=20261222"></script>
 <script>
   // Ticker search with typeahead. Enter goes straight to the ticker page.
   (function () {
