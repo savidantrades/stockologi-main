@@ -21,7 +21,7 @@ export async function onRequestGet({ env }) {
       WHERE r.date >= ? ORDER BY r.date DESC LIMIT 40`).bind(since).all()),
     safe(env.DB.prepare(`SELECT s.ticker, s.asof, s.score, h.score AS prev, c.name FROM sleeper_scores s
       JOIN sleeper_history h ON h.ticker = s.ticker
-        AND h.asof = (SELECT MAX(asof) FROM sleeper_history WHERE asof < s.asof)
+        AND h.asof = (SELECT MAX(asof) FROM sleeper_history WHERE asof < (SELECT MAX(asof) FROM sleeper_scores))
       JOIN companies c ON c.ticker = s.ticker
       WHERE s.status = 'scored' AND ABS(s.score - h.score) >= 12 ORDER BY ABS(s.score - h.score) DESC LIMIT 10`).all()),
     safe(env.DB.prepare(`SELECT f.ticker, f.date, f.items, c.name FROM filings f JOIN companies c ON c.ticker = f.ticker

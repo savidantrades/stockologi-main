@@ -50,6 +50,11 @@ jobs:
           pip install requests
           npm install -g wrangler@3
 
+      # Indexes stop page queries from scanning whole tables (D1 counts every row scanned). Safe to rerun.
+      - name: Ensure indexes
+        run: |
+          wrangler d1 execute "$DB" --remote --yes --file scripts/indexes.sql
+
       - name: Skip if this week already ran
         id: gate
         run: |
