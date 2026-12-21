@@ -62,9 +62,10 @@
     <div class="capture">
       <div class="capture-form" id="topForm">
         <input type="email" id="topEmail" placeholder="you@email.com" autocomplete="email">
+        <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button type="button" onclick="submitForm('top','retail')">Send it</button>
       </div>
-      <div class="capture-success" id="topSuccess">&#10003; You're on the list.</div>
+      <div class="capture-success" id="topSuccess">&#10003; Check your inbox and tap confirm.</div>
       <div class="capture-error" id="topError">Something broke. Email hello@stockologi.com.</div>
     </div>
   </div>
@@ -154,9 +155,10 @@
     <div class="capture">
       <div class="capture-form" id="bottomForm">
         <input type="email" id="bottomEmail" placeholder="you@email.com" autocomplete="email">
+        <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button type="button" onclick="submitForm('bottom','retail')">Send it</button>
       </div>
-      <div class="capture-success" id="bottomSuccess">&#10003; You're on the list.</div>
+      <div class="capture-success" id="bottomSuccess">&#10003; Check your inbox and tap confirm.</div>
       <div class="capture-error" id="bottomError">Something broke. Email hello@stockologi.com.</div>
     </div>
   </div>
@@ -170,9 +172,10 @@
       <div class="capture-form ghost" id="issuerForm">
         <input type="email" id="issuerEmail" placeholder="you@company.com" autocomplete="email">
         <input type="text" id="issuerTicker" placeholder="Ticker" maxlength="12">
+        <input type="text" name="stk_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button type="button" onclick="submitForm('issuer','issuer')">Submit</button>
       </div>
-      <div class="capture-success" id="issuerSuccess">&#10003; Got it. We'll reply from hello@stockologi.com.</div>
+      <div class="capture-success" id="issuerSuccess">&#10003; Check your inbox and tap confirm. Then we'll reply from hello@stockologi.com.</div>
       <div class="capture-error" id="issuerError">Something broke. Email hello@stockologi.com with your ticker.</div>
       <p class="capture-note">Submission does not guarantee coverage. Editorial picks are not for sale.</p>
     </div>
@@ -188,6 +191,6 @@
   <p class="disclosure"><strong>Positions:</strong> [None / list]. Stockologi received no compensation from any company in this issue. Stockologi is independent retail media and entertainment. Nothing here is financial, investment, tax or legal advice, or a recommendation to buy or sell any security. Small and mid cap stocks are volatile and can lose most or all of their value. Do your own research.</p>
 </footer>
 
-<script src="/assets/sheet.js"></script>
+<script src="/assets/sheet.js?v=20261222"></script>
 </body>
 </html>

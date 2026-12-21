@@ -21,6 +21,46 @@ function stkRef() {
 
 // 2. Signups. Every form on the page has a prefix: <prefix>Form, <prefix>Email,
 //    <prefix>Success, <prefix>Error. kind is "retail" or "issuer".
+//    Bot check: Cloudflare Turnstile, loaded the first time someone touches a form.
+let stkCheck;
+function stkLoadCheck() {
+  return stkCheck = stkCheck || (async () => {
+    const { sitekey } = await (await fetch('/coverage-request')).json();
+    if (!sitekey) return null;
+    await new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+    return sitekey;
+  })().catch((e) => { stkCheck = null; throw e; });
+}
+
+// One fresh token per submit. The box only shows if Cloudflare wants a click.
+async function stkToken(form) {
+  const sitekey = await stkLoadCheck();
+  if (!sitekey) return '';
+  const box = document.createElement('div');
+  box.style.marginTop = '0.6rem';
+  form.after(box);
+  let id;
+  try {
+    return await new Promise((ok, no) => {
+      setTimeout(() => no(new Error('Bot check timed out')), 60000);
+      id = turnstile.render(box, { sitekey, appearance: 'interaction-only', callback: ok,
+        'error-callback': (c) => { no(new Error('Bot check ' + c)); return true; } });
+    });
+  } finally {
+    if (id !== undefined) turnstile.remove(id);
+    box.remove();
+  }
+}
+
+document.addEventListener('focusin', (e) => {
+  if (e.target.closest && e.target.closest('.capture-form')) stkLoadCheck().catch(() => {});
+});
+
 async function submitForm(prefix, kind) {
   kind = kind || 'retail';
   const email = document.getElementById(prefix + 'Email');
@@ -36,12 +76,15 @@ async function submitForm(prefix, kind) {
   form.style.borderColor = '';
 
   const payload = { email: val, type: kind, ref: stkRef() };
+  const trap = form.querySelector('[name=stk_hp]');
+  if (trap) payload.stk_hp = trap.value;
   if (tickerEl) payload.ticker = tickerEl.value.trim().toUpperCase();
 
   btn.disabled = true;
   const label = btn.textContent;
   btn.textContent = 'Sending...';
   try {
+    payload.token = await stkToken(form);
     const res = await fetch('/coverage-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

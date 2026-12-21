@@ -1,6 +1,7 @@
 // GET /t/                 -> latest releases across the directory
 // GET /t/?sector=Energy   -> one sector, biggest first
 // GET /t/?q=gevo          -> search ticker or name
+import { cached } from '../../lib/cache.js';
 import { directoryPage } from '../../lib/render.js';
 
 const BASE = `SELECT c.ticker, c.name, c.mcap, c.sic_desc, c.industry, c.last_release AS rdate,
@@ -8,7 +9,8 @@ const BASE = `SELECT c.ticker, c.name, c.mcap, c.sic_desc, c.industry, c.last_re
   p.grade
   FROM companies c LEFT JOIN pr_tape p ON p.ticker = c.ticker`;
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(ctx) {
+  const { request, env } = ctx;
   const url = new URL(request.url);
   const sector = (url.searchParams.get('sector') || '').slice(0, 60);
   const q = (url.searchParams.get('q') || '').trim().slice(0, 60);
@@ -26,8 +28,9 @@ export async function onRequestGet({ request, env }) {
 
   const [rows, sectors, total] = await Promise.all([
     stmt.all(),
-    env.DB.prepare("SELECT sector, COUNT(*) AS n FROM companies WHERE sector <> '' GROUP BY sector ORDER BY n DESC").all(),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM companies').first(),
+    cached(ctx, 'sectors', async () =>
+      (await env.DB.prepare("SELECT sector, COUNT(*) AS n FROM companies WHERE sector <> '' GROUP BY sector ORDER BY n DESC").all()).results),
+    cached(ctx, 'companies', async () => (await env.DB.prepare('SELECT COUNT(*) AS n FROM companies').first()).n),
   ]);
 
   // One exact ticker hit: go straight to the page
@@ -35,7 +38,7 @@ export async function onRequestGet({ request, env }) {
     return Response.redirect(`${url.origin}/t/${rows.results[0].ticker}`, 302);
   }
 
-  return new Response(directoryPage({ rows: rows.results, sectors: sectors.results, sector, q, total: total.n }), {
+  return new Response(directoryPage({ rows: rows.results, sectors, sector, q, total }), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': q ? 'no-store' : 'public, max-age=900' },
   });
 }
